@@ -577,6 +577,18 @@ func applyStreamSettings(base M, nc *model.NodeSpec, tc kernel.TLSCert) {
 				tlsSettings["echServerKeys"] = echKeys
 			}
 		}
+		// ALPN: the panel exposes network_settings as a free-form JSON box
+		// ("编辑协议配置"), so honor network_settings.alpn first — that is the
+		// user-editable knob for h2/h3. Fall back to tls_settings.alpn for
+		// programmatically-set nodes. alpn=["h3"] switches XHTTP to a quic-go
+		// UDP listener serving HTTP/3; absence keeps TCP (h2/http1.1).
+		if alpn, ok := nc.NetworkSettings["alpn"]; ok && alpn != nil {
+			tlsSettings["alpn"] = alpn
+		} else if nc.TLSSettings != nil {
+			if alpn, ok := nc.TLSSettings["alpn"]; ok {
+				tlsSettings["alpn"] = alpn
+			}
+		}
 		if tc.HasCert() {
 			tlsCert := M{
 				"certificate": []string{string(tc.CertPEM)},

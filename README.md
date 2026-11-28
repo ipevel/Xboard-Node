@@ -2,6 +2,8 @@
 
 Node backend for [Xboard](https://github.com/cedar2025/Xboard). Supports `sing-box` / `xray-core` dual kernels.
 
+> **安装源已迁移**：Linux 二进制与安装脚本统一走 [`ipevel/nboard-node`](https://github.com/ipevel/nboard-node) 的 release（含 HTTP/3 xhttp、增量用户同步等修复），不再从 `cedar2025/xboard-node` 下载。安装后的路径与服务名保持兼容（`/usr/local/bin/xboard-node`、`/etc/xboard-node`、`xboard-node@.service`）。
+
 > **Disclaimer**: This project is for educational and learning purposes only.
 
 ## Features
@@ -14,45 +16,29 @@ Node backend for [Xboard](https://github.com/cedar2025/Xboard). Supports `sing-b
 
 ## Install
 
-### Docker
-
-```bash
-docker run -d --restart=always --network=host \
-  -e apiHost=https://panel.com -e apiKey=TOKEN -e nodeID=1 \
-  ghcr.io/cedar2025/xboard-node:latest
-```
-
-### Docker Compose
-
-```bash
-git clone -b compose --depth 1 https://github.com/cedar2025/xboard-node.git
-cd xboard-node
-vim config/config.yml   # set panel.url / token / node_id
-docker compose up -d
-```
-
 ### Installer (Linux systemd)
 
 ```bash
 # Node mode
-curl -fsSL https://raw.githubusercontent.com/cedar2025/xboard-node/dev/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/ipevel/nboard-node/master/install.sh | \
   sudo bash -s -- --mode node --panel https://panel.example.com --token TOKEN --node-id 1
 
 # Machine mode
-curl -fsSL https://raw.githubusercontent.com/cedar2025/xboard-node/dev/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/ipevel/nboard-node/master/install.sh | \
   sudo bash -s -- --mode machine --panel https://panel.example.com --token TOKEN --machine-id 1
+```
 
-## xbctl
+## nbctl
 
-Run `xbctl` after installation for help. Common commands:
+Run `nbctl` after installation for help. Common commands:
 
 ```bash
-xbctl list                          # list all instances
-xbctl status                        # running status
-xbctl bind add-node --panel URL --token TOKEN --node-id 1
-xbctl bind add-machine --panel URL --token TOKEN --machine-id 1
-xbctl bind remove-node --panel URL --node-id 1
-xbctl service restart
+nbctl list                          # list all instances
+nbctl status                        # running status
+nbctl bind add-node --panel URL --token TOKEN --node-id 1
+nbctl bind add-machine --panel URL --token TOKEN --machine-id 1
+nbctl bind remove-node --panel URL --node-id 1
+nbctl service restart
 ```
 
 ## Configuration
